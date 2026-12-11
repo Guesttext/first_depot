@@ -1,10 +1,184 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>Premier pas</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carte Glassmorphism & Thème 100% CSS</title>
+  <style>
+    /* 1. Variables CSS pour gérer facilement les deux thèmes */
+    :root {
+      --bg-1: #0f172a;
+      --bg-2: #312e81;
+      --accent: #38bdf8;
+      --card-bg: rgba(255, 255, 255, 0.08);
+      --card-border: rgba(255, 255, 255, 0.18);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Si la case est cochée, on passe en thème clair lumineux */
+    #theme-toggle:checked ~ .scene {
+      --bg-1: #e0f2fe;
+      --bg-2: #fae8ff;
+      --accent: #7c3aed;
+      --card-bg: rgba(255, 255, 255, 0.65);
+      --card-border: rgba(255, 255, 255, 0.9);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* On cache la vraie checkbox tout en la gardant accessible */
+    #theme-toggle {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 2. Arrière-plan animé avec deux cercles flous (orbes) */
+    .scene {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      color: var(--text-main);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.5s ease, color 0.4s ease;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.65;
+      z-index: 0;
+      animation: float 8s ease-in-out infinite alternate;
+      transition: background 0.5s ease;
+    }
+
+    .orb-1 {
+      width: 280px;
+      height: 280px;
+      background: var(--accent);
+      top: 12%;
+      left: 18%;
+    }
+
+    .orb-2 {
+      width: 220px;
+      height: 220px;
+      background: #ec4899;
+      bottom: 15%;
+      right: 20%;
+      animation-delay: -4s;
+    }
+
+    @keyframes float {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(35px, -25px) scale(1.12); }
+    }
+
+    /* 3. Carte effet verre dépoli + interaction au survol */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 380px;
+      padding: 2rem;
+      border-radius: 24px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  background 0.4s ease,
+                  border-color 0.4s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.015);
+      box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    /* 4. Bouton qui déclenche la checkbox via l'attribut "for" */
+    .btn-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 1.35rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease, filter 0.2s ease, background 0.4s ease;
+    }
+
+    .btn-toggle:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    .btn-toggle:active {
+      transform: scale(0.97);
+    }
+  </style>
 </head>
 <body>
-  <h1>Mon premier projet sur GitHub</h1>
+  <input type="checkbox" id="theme-toggle" />
+
+  <div class="scene">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <article class="card">
+      <span class="badge">Astuce CSS pur</span>
+      <h1>Verre dépoli &amp; thème dynamique</h1>
+      <p>
+        Clique sur le bouton pour basculer l'ambiance sans JavaScript. Passe la souris
+        sur la carte pour voir l'effet de lévitation.
+      </p>
+      <label for="theme-toggle" class="btn-toggle">
+        <span>Changer d'ambiance</span>
+      </label>
+    </article>
+  </div>
 </body>
 </html>
