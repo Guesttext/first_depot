@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Carte Glassmorphism & Thème 100% CSS</title>
+  <title>Mini-Site Glassmorphism — Exercice Git Branches</title>
   <style>
-    /* 1. Variables CSS pour gérer facilement les deux thèmes */
+    /* =========================================
+       BASE & THÈME (Branche : main)
+       ========================================= */
     :root {
       --bg-1: #0f172a;
       --bg-2: #312e81;
@@ -17,7 +19,6 @@
       --shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
     }
 
-    /* Si la case est cochée, on passe en thème clair lumineux */
     #theme-toggle:checked ~ .scene {
       --bg-1: #e0f2fe;
       --bg-2: #fae8ff;
@@ -35,51 +36,52 @@
       padding: 0;
     }
 
-    /* On cache la vraie checkbox tout en la gardant accessible */
     #theme-toggle {
       position: absolute;
       opacity: 0;
       pointer-events: none;
     }
 
-    /* 2. Arrière-plan animé avec deux cercles flous (orbes) */
     .scene {
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem 2rem;
       font-family: system-ui, -apple-system, sans-serif;
       background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
       color: var(--text-main);
       position: relative;
-      overflow: hidden;
+      overflow-x: hidden;
       transition: background 0.5s ease, color 0.4s ease;
     }
 
+    /* Orbes d'arrière-plan */
     .orb {
-      position: absolute;
+      position: fixed;
       border-radius: 50%;
-      filter: blur(70px);
-      opacity: 0.65;
+      filter: blur(80px);
+      opacity: 0.6;
       z-index: 0;
+      pointer-events: none;
       animation: float 8s ease-in-out infinite alternate;
       transition: background 0.5s ease;
     }
 
     .orb-1 {
-      width: 280px;
-      height: 280px;
+      width: 300px;
+      height: 300px;
       background: var(--accent);
-      top: 12%;
-      left: 18%;
+      top: 10%;
+      left: 12%;
     }
 
     .orb-2 {
-      width: 220px;
-      height: 220px;
+      width: 250px;
+      height: 250px;
       background: #ec4899;
-      bottom: 15%;
-      right: 20%;
+      bottom: 10%;
+      right: 15%;
       animation-delay: -4s;
     }
 
@@ -88,28 +90,70 @@
       to   { transform: translate(35px, -25px) scale(1.12); }
     }
 
-    /* 3. Carte effet verre dépoli + interaction au survol */
-    .card {
+    .container {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 380px;
-      padding: 2rem;
-      border-radius: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Classe réutilisable effet verre dépoli */
+    .glass {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       box-shadow: var(--shadow);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-                  box-shadow 0.35s ease,
-                  background 0.4s ease,
-                  border-color 0.4s ease;
+      transition: transform 0.3s ease, background 0.4s ease, border-color 0.4s ease;
     }
 
-    .card:hover {
-      transform: translateY(-8px) scale(1.015);
-      box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.55);
+    /* =========================================
+       PARTIE 1 : NAVBAR (Branche : feature/navbar)
+       ========================================= */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      border-radius: 16px;
+      margin-bottom: 3rem;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .btn-toggle {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-toggle:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       PARTIE 2 : HERO + GRILLE DE CARTES
+       (Branche : feature/cards)
+       ========================================= */
+    .hero {
+      text-align: center;
+      margin-bottom: 2.5rem;
     }
 
     .badge {
@@ -119,45 +163,88 @@
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
       margin-bottom: 0.75rem;
     }
 
-    h1 {
-      font-size: 1.65rem;
-      line-height: 1.2;
-      margin-bottom: 0.75rem;
-    }
-
-    p {
-      font-size: 0.98rem;
-      line-height: 1.6;
+    .hero p {
       color: var(--text-muted);
-      margin-bottom: 1.75rem;
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.6;
     }
 
-    /* 4. Bouton qui déclenche la checkbox via l'attribut "for" */
-    .btn-toggle {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      padding: 0.8rem 1.35rem;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 600;
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      padding: 1.75rem;
+      border-radius: 20px;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card p {
       font-size: 0.92rem;
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.2s ease, filter 0.2s ease, background 0.4s ease;
+      line-height: 1.55;
+      color: var(--text-muted);
     }
 
-    .btn-toggle:hover {
-      filter: brightness(1.1);
-      transform: translateY(-2px);
+    /* =========================================
+       PARTIE 3 : STATISTIQUES (Branche : feature/stats)
+       ========================================= */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding: 1.5rem;
+      border-radius: 20px;
+      text-align: center;
+      margin-bottom: 3rem;
     }
 
-    .btn-toggle:active {
-      transform: scale(0.97);
+    .stat-number {
+      display: block;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       PARTIE 4 : FOOTER (Branche : feature/footer)
+       ========================================= */
+    .footer {
+      text-align: center;
+      padding: 1.25rem;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 600px) {
+      .stats-bar {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -168,17 +255,66 @@
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
 
-    <article class="card">
-      <span class="badge">Astuce CSS pur</span>
-      <h1>Verre dépoli &amp; thème dynamique</h1>
-      <p>
-        Clique sur le bouton pour basculer l'ambiance sans JavaScript. Passe la souris
-        sur la carte pour voir l'effet de lévitation.
-      </p>
-      <label for="theme-toggle" class="btn-toggle">
-        <span>Changer d'ambiance</span>
-      </label>
-    </article>
+    <div class="container">
+      <!-- PARTIE 1 : NAVBAR -->
+      <header class="navbar glass">
+        <div class="logo">Dev<span>Tuto</span></div>
+        <label for="theme-toggle" class="btn-toggle">Changer d'ambiance</label>
+      </header>
+
+      <!-- PARTIE 2 : HERO & GRILLE DE CARTES -->
+      <main>
+        <section class="hero">
+          <span class="badge">Atelier Git &amp; CSS</span>
+          <h1>Construire un projet par branches</h1>
+          <p>
+            Chaque bloc de cette page correspond à une fonctionnalité isolée,
+            prête à être développée sur sa propre branche GitHub.
+          </p>
+        </section>
+
+        <section class="cards-grid">
+          <article class="card glass">
+            <span class="badge">01 • HTML</span>
+            <h2>Structure sémantique</h2>
+            <p>Un découpage clair avec header, main, section et footer pour éviter les conflits.</p>
+          </article>
+
+          <article class="card glass">
+            <span class="badge">02 • CSS</span>
+            <h2>Effet Glassmorphism</h2>
+            <p>Une classe utilitaire <code>.glass</code> partagée entre tous les composants.</p>
+          </article>
+
+          <article class="card glass">
+            <span class="badge">03 • Git</span>
+            <h2>Branches isolées</h2>
+            <p>Développe chaque bloc séparément puis fusionne via une Pull Request.</p>
+          </article>
+        </section>
+
+        <!-- PARTIE 3 : STATISTIQUES -->
+        <section class="stats-bar glass">
+          <div>
+            <span class="stat-number">4</span>
+            <span class="stat-label">Branches Git</span>
+          </div>
+          <div>
+            <span class="stat-number">0 ligne</span>
+            <span class="stat-label">de JavaScript</span>
+          </div>
+          <div>
+            <span class="stat-number">100 %</span>
+            <span class="stat-label">CSS moderne</span>
+          </div>
+        </section>
+      </main>
+
+      <!-- PARTIE 4 : FOOTER -->
+      <footer class="footer glass">
+        Projet démo pour tutoriel Git &amp; GitHub — Fait avec HTML &amp; CSS pur.
+      </footer>
+    </div>
   </div>
 </body>
 </html>
